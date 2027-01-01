@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+  Free website template by 8B: https://8b.com/templates/furrow/
+  Source: https://github.com/8bsite/farm-delivery-website-template
+  Copyright (c) 2026 8B (https://8b.com/). MIT License: free for any use; the only condition is to keep this notice.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zorros Rohfutter-Kompass — Kostenloser 80/20-BARF-Rechner (Tagesmenge &amp; 28-Tage-Plan)</title>
+<meta name="description" content="Berechne die exakte tägliche und monatliche 80/20-BARF-Futtermenge für deinen Hund: Muskelfleisch, Pansen, Innereien, rohe fleischige Knochen, Gemüse, Öl &amp; Jodbedarf.">
+<link rel="canonical" href="https://zorros-rohfutter-shop.de/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="80/20-BARF-Rationsrechner &amp; Rohfütterungs-Leitfaden für Hunde">
+<meta property="og:description" content="Tagesgramm und 28-Tage-Tiefkühl-Einkaufsliste nach Körpergewicht, Aktivität und Lebensphase sofort berechnen.">
+<meta property="og:url" content="https://zorros-rohfutter-shop.de/">
+<style>
+:root {
+  --bg: #f6f7f3;
+  --surface: #ffffff;
+  --ink: #131512;
+  --muted: #555c50;
+  --border: #d9ded2;
+  --lime: #c9e36b;
+  --forest: #1f3a24;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.62; }
+a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.topbar { background: var(--ink); color: #e7ecd9; font-size: .8rem; padding: 9px 0; }
+.topbar strong { color: var(--lime); }
+.site-hdr { border-bottom: 1px solid var(--border); background: rgba(246,247,243,.96); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px); }
+.hdr-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; }
+.brand { text-decoration: none; display: flex; flex-direction: column; }
+.brand strong { font-size: 1.18rem; color: var(--ink); letter-spacing: -.02em; }
+.brand span { font-size: .76rem; color: var(--muted); font-weight: 600; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.nav a { text-decoration: none; font-size: .86rem; font-weight: 700; color: var(--ink); padding: 6px 11px; border-radius: 999px; background: #e8ece1; }
+.nav a:hover { background: var(--lime); }
+.hero { padding: 40px 0 28px; display: grid; grid-template-columns: 1.02fr .98fr; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+.kicker { display: inline-block; background: var(--lime); color: var(--ink); font-weight: 800; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+h1 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.14; letter-spacing: -.03em; margin: 0 0 14px; }
+h2 { font-size: 1.4rem; letter-spacing: -.02em; margin: 26px 0 10px; color: var(--forest); }
+h3 { font-size: 1.08rem; margin: 16px 0 8px; }
+.lead { font-size: 1.04rem; color: var(--muted); margin: 0 0 18px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 22px; }
+.calc-box { background: var(--ink); color: #f6f7f3; border-radius: 22px; padding: 24px; }
+.calc-box h2 { color: var(--lime); margin-top: 0; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 700; font-size: .88rem; margin-bottom: 6px; color: #e2e8d5; }
+.field input, .field select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #384034; font-size: .95rem; background: #1d211b; color: #fff; }
+.barf-table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #1b1f19; border-radius: 12px; overflow: hidden; }
+.barf-table th, .barf-table td { padding: 9px 11px; border-bottom: 1px solid #2d332a; font-size: .88rem; color: #eef2e6; text-align: left; }
+.barf-table th { background: #262c23; color: var(--lime); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin: 24px 0 36px; }
+.guide-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+table.std { width: 100%; border-collapse: collapse; margin: 16px 0; background: #fff; border: 1px solid var(--border); }
+table.std th, table.std td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; font-size: .92rem; }
+table.std th { background: #edf1e4; color: var(--forest); }
+.cta-btn { display: inline-block; background: var(--lime); color: var(--ink) !important; text-decoration: none; font-weight: 800; padding: 13px 20px; border-radius: 999px; margin-top: 8px; }
+.article-wrap { max-width: 860px; padding-top: 36px; padding-bottom: 48px; }
+.site-ftr { border-top: 1px solid var(--border); background: #ecefe6; padding: 26px 0; margin-top: 44px; font-size: .86rem; color: var(--muted); }
+.ftr-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+.ftr-links { display: flex; gap: 16px; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><strong>Transparenz-Hinweis:</strong> Unabhängiger, kostenfreier 80/20-BARF-Rechner &amp; Ernährungsratgeber (kein Onlineshop · steht in keiner Verbindung zum 2016 geschlossenen Ladengeschäft in Hartheim).</div></div>
+<header class="site-hdr"><div class="wrap hdr-in"><a class="brand" href="/"><strong>Zorros Rohfutter-Kompass</strong><span>Unabhängiger 80/20-BARF-Rationsrechner & Rohfütterungs-Leitfaden</span></a><nav class="nav"><a href="/barf-anfangen-hund-umstellung-7-tage-plan.html">7-Tage-Umstellung</a><a href="/innereien-knochen-verhaeltnis-kalzium-phosphor-hund.html">Innereien & Kalzium</a><a href="/barf-welpen-junghunde-wachstum-futtermenge.html">Welpen-BARF</a><a href="/barf-senior-hund-gelenke-nierenwerte-anpassen.html">Senior-BARF</a><a href="/ausschlussdiaet-hund-pferd-kaenguru-futtermittelallergie.html">Ausschlussdiät</a></nav></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="kicker">Biologisch Artgerechte Rohfütterung · 80 / 20 Modell</span>
+      <h1>BARF-Ration exakt berechnen: Vom Tagesgramm bis zur 28-Tage-Tiefkühl-Liste</h1>
+      <p class="lead">Eine ausgewogene Rohfütterung ist kein Hexenwerk, scheitert im Alltag aber oft an zwei Fehlern: zu magerem Muskelfleisch (unter 15 % Fett) oder fehlenden Innereien- und Kalzium-Anteilen. Unser Rechner schlüsselt den bewährten <strong>80-%-Tierisch / 20-%-Pflanzlich-Standard</strong> sofort grammgenau für deinen Hund auf.</p>
+      <div class="card">
+        <h3>Die goldene 80/20-Aufteilung auf einen Blick</h3>
+        <ul>
+          <li><strong>50 % des Tieranteils = durchwachsenes Muskelfleisch</strong> (15 % bis 22 % Fett als Hauptenergieträger für Hunde!).</li>
+          <li><strong>20 % grüner, ungewaschener Pansen oder Blättermagen</strong> (natürliche vorverdaute Pflanzenfasern &amp; Bakterienkulturen).</li>
+          <li><strong>15 % Innereien-Mix</strong> (ca. ein Drittel Leber für Vitamin A, dazu Herz, Niere, Milz und Lunge).</li>
+          <li><strong>15 % Rohe fleischige Knochen (RFK)</strong> für natürliches Kalzium und Phosphor (niemals erhitzt füttern!).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="calc-box" id="barf-rechner">
+      <h2>80/20-BARF-Tages- &amp; Monatsrechner</h2>
+      <div class="field">
+        <label for="bf-kg">Aktuelles Idealgewicht deines Hundes (in kg)</label>
+        <input id="bf-kg" type="number" min="2" max="75" step="0.5" value="22" oninput="calcBARF()">
+      </div>
+      <div class="field">
+        <label for="bf-pct">Lebensphase &amp; Stoffwechsel (% des Körpergewichts pro Tag)</label>
+        <select id="bf-pct" onchange="calcBARF()">
+          <option value="2.0">Kastriert / Ruhiger Alltag / Senior (2,0 %)</option>
+          <option value="2.5" selected>Erwachsen &amp; normal aktiv (2,5 %)</option>
+          <option value="3.2">Sehr aktiv / Arbeitshund / Untergewicht (3,2 %)</option>
+          <option value="5.0">Welpe / Junghund im Wachstum (5,0 %)</option>
+        </select>
+      </div>
+      <table class="barf-table">
+        <thead><tr><th>Komponente</th><th>Pro Tag</th><th>28-Tage-Vorrat</th></tr></thead>
+        <tbody id="bf-rows"></tbody>
+      </table>
+      <p id="bf-supps" style="font-size:.82rem;color:#c9e36b;margin:12px 0 0"></p>
+    </div>
+  </section>
+
+  
+
+  <section>
+    <h2>Die 5 wichtigsten Rohfütterungs-Leitfäden aus der Praxis</h2>
+    <div class="grid-3">
+      <article class="guide-card"><div><h3>1. BARF anfangen: Der 7-Tage-Umstellungsplan</h3><p>Warum du Trockenfutter und Rohfleisch anfangs nicht mischen musst und wie sich der Magen-pH-Wert binnen weniger Tage umstellt.</p></div><a href="/barf-anfangen-hund-umstellung-7-tage-plan.html">Umstellungsplan öffnen →</a></article>
+      <article class="guide-card"><div><h3>2. Innereien, Knochen &amp; Kalzium-Phosphor</h3><p>Welche weichen Einsteigerknochen (Hühnerhälse, Entenhälse, Kalbsbrustbein) sicher sind und wann Knochenmehl die bessere Wahl ist.</p></div><a href="/innereien-knochen-verhaeltnis-kalzium-phosphor-hund.html">Kalzium-Tabelle lesen →</a></article>
+      <article class="guide-card"><div><h3>3. Welpen &amp; Junghunde sicher barfen</h3><p>Warum Welpen keine 2-Wochen-Bilanz verzeihen und worauf du im Zahnwechsel (4. bis 6. Monat) beim Kalzium achten musst.</p></div><a href="/barf-welpen-junghunde-wachstum-futtermenge.html">Welpen-Guide lesen →</a></article>
+      <article class="guide-card"><div><h3>4. Senior-Hunde roh ernähren</h3><p>Gelenkfreundliche Omega-3-Fettsäuren, Blättermagen statt fettem Pansen und Anpassungen bei beginnender Nierenbelastung.</p></div><a href="/barf-senior-hund-gelenke-nierenwerte-anpassen.html">Senior-Anpassung →</a></article>
+      <article class="guide-card"><div><h3>5. Ausschlussdiät bei Futtermittelallergie</h3><p>Pferd, Känguru oder Ziege + Pastinake: So führst du eine saubere 8-Wochen-Eliminationsdiät bei chronischem Juckreiz durch.</p></div><a href="/ausschlussdiaet-hund-pferd-kaenguru-futtermittelallergie.html">Diät-Protokoll lesen →</a></article>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Welche Zusätze gehören wirklich in einen 80/20-Napf (und welche nicht)?</h2>
+    <table class="std">
+      <thead><tr><th>Zusatz</th><th>Funktion im Hundeorganismus</th><th>Praxis-Dosierung</th></tr></thead>
+      <tbody>
+        <tr><td>Omega-3-Öl (Lachsöl, Krill- oder Algenöl)</td><td>Gleicht den Omega-6-Überschuss aus Mastfleisch entzündungshemmend aus</td><td>ca. 0,3 ml je kg Körpergewicht täglich (+ Vitamin E Schutz)</td></tr>
+        <tr><td>Seealgenmehl (Ascophyllum nodosum)</td><td>Deckt den essenziellen Jodbedarf der Schilddrüse (da kein Schilddrüsengewebe gefüttert wird!)</td><td>Nach exaktem Jodgehalt der Charge berechnen (nicht blind löffeln!)</td></tr>
+        <tr><td>Lebertran oder Eigelb / fetter Fisch</td><td>Sichert fettlösliches Vitamin D3 für den Kalziumeinbau</td><td>1–2× pro Woche Lachs/Sprotten oder exakt dosierter Lebertran</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-bottom:0"><strong>Sicherheits-Check für Obst, Gemüse &amp; Tischreste:</strong> Nicht alles aus der menschlichen Küche darf püriert in den Gemüsemix (Weintrauben, Rosinen, Xylit/Birkenzucker, Macadamianüsse und rohe Zwiebelgewächse sind hochgiftig!). Eine vollständige Übersicht findest du in der <a href="https://hundetraining24.com/was-duerfen-hunde-essen-liste.html">Lebensmittel-Ampel für Hunde auf Hundetraining24</a> sowie ergänzende Bedarfsrechnungen im dortigen <a href="https://hundetraining24.com/barf-rechner-hund.html">erweiterten BARF-Bedarfsrechner</a>.</p>
+  </section>
+</main>
+<footer class="site-ftr"><div class="wrap ftr-in"><div>Zorros Rohfutter-Kompass (zorros-rohfutter-shop.de) · Kostenfreies Rohfütterungs-Nachschlagewerk (kein Warenhandel)</div><div class="ftr-links"><a href="/">Startseite</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div></div></footer>
+<script>
+function calcBARF() {
+  const kg = Math.max(1, parseFloat(document.getElementById('bf-kg').value || '20'));
+  const pct = parseFloat(document.getElementById('bf-pct').value || '2.5');
+  const totalDay = kg * 1000 * (pct / 100.0);
+  const animal = totalDay * 0.80;
+  const plant = totalDay * 0.20;
+  const items = [
+    ['Gesamtfuttermenge (100 %)', totalDay],
+    ['— Muskelfleisch (15–20 % Fett)', animal * 0.50],
+    ['— Grüner Pansen / Blättermagen', animal * 0.20],
+    ['— Innereien (Leber, Herz, Niere, Milz)', animal * 0.15],
+    ['— Rohe fleischige Knochen (RFK)', animal * 0.15],
+    ['— Püriertes Gemüse (75 %) & Obst (25 %)', plant]
+  ];
+  const tb = document.getElementById('bf-rows');
+  tb.innerHTML = items.map((it, idx) => {
+    const g = Math.round(it[1]);
+    const kg28 = ((it[1] * 28) / 1000).toFixed(2).replace('.', ',');
+    const st = idx === 0 ? 'font-weight:800;color:#c9e36b' : '';
+    return '<tr style="' + st + '"><td>' + it[0] + '</td><td>' + g + ' g</td><td>' + kg28 + ' kg</td></tr>';
+  }).join('');
+  const oilMl = (kg * 0.3).toFixed(1).replace('.', ',');
+  document.getElementById('bf-supps').textContent =
+    'Ergänzung pro Tag: ca. ' + oilMl + ' ml Omega-3-Lachs-/Algenöl + chargengenau abgewogenes Seealgenmehl (Jod).';
+}
+calcBARF();
+</script>
+</body>
+</html>
